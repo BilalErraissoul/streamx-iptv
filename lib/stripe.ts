@@ -1,0 +1,15 @@
+import Stripe from "stripe";
+
+const key = process.env.STRIPE_SECRET_KEY;
+
+// Lazily constructed so the app still builds without keys configured.
+export const stripe = key
+  ? new Stripe(key, { apiVersion: "2024-06-20" })
+  : (null as unknown as Stripe);
+
+export function assertStripe(): Stripe {
+  if (!stripe) {
+    throw new Error("Stripe is not configured (missing STRIPE_SECRET_KEY).");
+  }
+  return stripe;
+}

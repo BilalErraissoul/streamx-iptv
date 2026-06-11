@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  STRIPE
+  PAYPAL
+  CRYPTO
+  MANUAL
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum TicketStatus {
+  OPEN
+  PENDING
+  CLOSED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String?
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders        Order[]
+  subscriptions Subscription[]
+  tickets       SupportTicket[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  // Duration in days (1 = trial 24h, 30 = 1 month, etc.)
+  duration    Int
+  price       Float
+  currency    String   @default("USD")
+  features    String[]
+  highlighted Boolean  @default(false)
+  badge       String?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+
+  // Default credentials / pool source for delivery
+  m3uUrl     String?
+  xtreamUser String?
+  xtreamPass String?
+  portalUrl  String?
+  stock      Int      @default(9999)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders        Order[]
+  subscriptions Subscription[]
+  credentials   CredentialPool[]
+}
+
+// Optional pool of pre-generated credentials assigned on delivery
+model CredentialPool {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  m3uUrl     String
+  xtreamUser String
+  xtreamPass String
+  portalUrl  String?
+  assigned   Boolean @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  productId     String
+  product       Product       @relation(fields: [productId], references: [id])
+  customerEmail String
+  customerName  String?
+  status        OrderStatus   @default(PENDING)
+  paymentMethod PaymentMethod
+  paymentId     String?
+  totalAmount   Float
+  currency      String        @default("USD")
+  discountCode  String?
+  deliveredAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  subscription Subscription?
+}
+
+model Subscription {
+  id          String             @id @default(cuid())
+  userId      String?
+  user        User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  productId   String
+  product     Product            @relation(fields: [productId], references: [id])
+  orderId     String             @unique
+  order       Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  startDate   DateTime           @default(now())
+  endDate     DateTime
+  status      SubscriptionStatus @default(ACTIVE)
+  // JSON string of delivered credentials
+  credentials String
+  createdAt   DateTime           @default(now())
+}
+
+model SupportTicket {
+  id        String       @id @default(cuid())
+  userId    String?
+  user      User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email     String
+  subject   String
+  message   String
+  status    TicketStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
