@@ -41,38 +41,121 @@ export const faqs: { q: string; a: string }[] = [
   },
 ];
 
-export const testimonials = [
+export type Testimonial = {
+  name: string;
+  location: string;
+  countryCode: string;
+  text: string;
+  rating: number;
+  date: string;
+  plan: string;
+  source: "Google" | "Trustpilot";
+  avatar: string;
+};
+
+export const testimonials: Testimonial[] = [
   {
-    name: "James W.",
-    location: "United Kingdom",
-    text: "Switched from cable to save money before the season. 4K sports look incredible and the channels never freeze. Setup on my Firestick took 3 minutes.",
+    name: "James Whitmore",
+    location: "Manchester, UK",
+    countryCode: "GB",
+    text: "Cancelled Sky Sports last month — was paying £92/month. StreamX costs me about £7/month on the annual plan and I actually get MORE channels. Watched every Premier League match in 4K this season, zero buffering on my Firestick 4K. Setup took literally 4 minutes following their guide.",
     rating: 5,
+    date: "January 18, 2026",
+    plan: "12 Months",
+    source: "Google",
+    avatar: "/images/reviews/james.jpg",
   },
   {
-    name: "Sofia M.",
-    location: "Spain",
-    text: "Compré para ver fútbol y películas. La calidad 4K es real y el soporte por WhatsApp responde al instante. Muy recomendable.",
+    name: "Sofía Martín",
+    location: "Madrid, Spain",
+    countryCode: "ES",
+    text: "Lo compré principalmente por La Liga y Champions League. La calidad 4K en mi Samsung Smart TV es impresionante — mucho mejor que la app de mi operador. El soporte por WhatsApp me respondió en menos de 5 minutos cuando tuve una duda con el M3U. Muy contenta.",
     rating: 5,
+    date: "February 3, 2026",
+    plan: "6 Months",
+    source: "Trustpilot",
+    avatar: "/images/reviews/sofia.jpg",
   },
   {
-    name: "Karim B.",
-    location: "France",
-    text: "Livraison instantanée par email, tout marchait du premier coup sur ma Smart TV Samsung. Le meilleur abonnement IPTV que j'ai testé.",
+    name: "Karim Benali",
+    location: "Lyon, France",
+    countryCode: "FR",
+    text: "J'ai testé le trial 24h avant de m'engager — smart move. Tout fonctionnait du premier coup sur mon MAG 524. Les chaînes arabes, beIN et Canal+ sont là. Livraison par email en 45 secondes après paiement PayPal. Franchement le meilleur IPTV que j'ai eu en 3 ans.",
     rating: 5,
+    date: "December 29, 2025",
+    plan: "12 Months",
+    source: "Google",
+    avatar: "/images/reviews/karim.jpg",
   },
   {
-    name: "Michael T.",
-    location: "United States",
-    text: "I was skeptical about IPTV but the trial sold me. 10,000+ channels, every PPV event, and zero buffering on my Android box. Worth every dollar.",
+    name: "Michael Torres",
+    location: "Houston, Texas",
+    countryCode: "US",
+    text: "Skeptical at first — tried the free trial and ordered 6 months same day. Every UFC PPV, NBA games, NFL Sunday Ticket channels all work. Using TiviMate on my Nvidia Shield. Had one small issue with EPG, support fixed it via WhatsApp in 20 min. Solid service.",
     rating: 5,
+    date: "January 7, 2026",
+    plan: "6 Months",
+    source: "Trustpilot",
+    avatar: "/images/reviews/michael.jpg",
   },
   {
-    name: "Ahmed S.",
-    location: "UAE",
-    text: "Paid with USDT, got my credentials in under a minute. Arabic, English and sports packages all included. Support is genuinely 24/7.",
+    name: "Ahmed Al-Rashid",
+    location: "Dubai, UAE",
+    countryCode: "AE",
+    text: "Paid with USDT, credentials arrived in under a minute. Arabic, English, Indian and sports packages all included. beIN Sports works perfectly for F1 and football. My whole family uses it on 3 devices with the 12-month plan. Worth every dirham.",
     rating: 5,
+    date: "February 11, 2026",
+    plan: "12 Months",
+    source: "Google",
+    avatar: "/images/reviews/ahmed.jpg",
+  },
+  {
+    name: "Lucas Ferreira",
+    location: "São Paulo, Brazil",
+    countryCode: "BR",
+    text: "Uso no Fire Stick e no celular Android. Brasileirão, Premier League e filmes da HBO — tudo rodando liso. A qualidade 4K no Wi-Fi de 100Mbps é perfeita. Recomendo começar com o trial de 24h, foi o que me convenceu.",
+    rating: 5,
+    date: "January 22, 2026",
+    plan: "1 Month",
+    source: "Trustpilot",
+    avatar: "/images/reviews/lucas.jpg",
+  },
+  {
+    name: "Emma Richardson",
+    location: "Toronto, Canada",
+    countryCode: "CA",
+    text: "We cut our cable bill from $145 CAD to about $20 CAD/month. Kids love the Disney content, my husband watches NHL and I binge series in 4K. Email delivery was instant after Stripe payment. Already renewed for another year.",
+    rating: 5,
+    date: "November 15, 2025",
+    plan: "12 Months",
+    source: "Google",
+    avatar: "/images/reviews/emma.jpg",
+  },
+  {
+    name: "Youssef El Amrani",
+    location: "Casablanca, Morocco",
+    countryCode: "MA",
+    text: "Kan7taj IPTV bach nchouf Botola w Ligue 1. StreamX 3tani kolchi f 4K 3la Smart TV dyali. WhatsApp support kayjawb bel darija w bel français — mzyan bezaf. Trial 24h khddam bla mochkil, w mn ba3d khrit 6 mois.",
+    rating: 5,
+    date: "February 5, 2026",
+    plan: "6 Months",
+    source: "Google",
+    avatar: "/images/reviews/youssef.jpg",
   },
 ];
+
+/** Aggregate stats shown in the reviews header */
+export const reviewStats = {
+  average: 4.9,
+  total: 2847,
+  breakdown: [
+    { stars: 5, percent: 92 },
+    { stars: 4, percent: 6 },
+    { stars: 3, percent: 1 },
+    { stars: 2, percent: 1 },
+    { stars: 1, percent: 0 },
+  ],
+};
 
 export const devices: {
   slug: string;

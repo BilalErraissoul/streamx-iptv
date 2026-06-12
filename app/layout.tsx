@@ -8,6 +8,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { LiveOrderCounter } from "@/components/LiveOrderCounter";
+import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
+import { SiteHeader, SiteFooterExtras } from "@/components/ConditionalSiteChrome";
+import { MainWrapper } from "@/components/MainWrapper";
 import { siteConfig } from "@/lib/config";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
@@ -60,12 +63,19 @@ export default function RootLayout({
           />
         )}
         <Providers>
-          <Header />
-          <main className="min-h-screen pt-16">{children}</main>
-          <Footer />
-          <WhatsAppButton />
-          <ExitIntentPopup />
-          <LiveOrderCounter />
+          <SiteHeader>
+            <Header />
+          </SiteHeader>
+          <MainWrapper>{children}</MainWrapper>
+          <SiteHeader>
+            <Footer />
+          </SiteHeader>
+          <SiteFooterExtras>
+            <WhatsAppButton />
+            <ExitIntentPopup />
+            <LiveOrderCounter />
+            <StickyMobileCTA />
+          </SiteFooterExtras>
         </Providers>
       </body>
     </html>

@@ -4,6 +4,8 @@
 
 :root {
   color-scheme: dark;
+  --glow-primary: rgba(37, 99, 235, 0.45);
+  --glow-accent: rgba(245, 158, 11, 0.4);
 }
 
 html {
@@ -11,9 +13,19 @@ html {
 }
 
 body {
-  background-color: #080b14;
+  background-color: #060912;
   color: #f8fafc;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer components {
@@ -22,23 +34,45 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-primary text-white hover:bg-primary-hover;
+    @apply btn bg-primary text-white shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-primary/40;
   }
 
   .btn-accent {
-    @apply btn bg-accent text-background hover:bg-accent-hover shadow-lg shadow-accent/20;
+    @apply btn bg-accent text-background shadow-lg shadow-accent/30 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent/50;
+  }
+
+  .btn-hero {
+    @apply btn relative overflow-hidden rounded-2xl bg-gradient-to-r from-accent via-amber-400 to-accent bg-[length:200%_100%] px-8 py-4 text-base font-bold text-background shadow-2xl shadow-accent/40 animate-gradient-shift hover:-translate-y-1 hover:shadow-accent/60;
+  }
+
+  .btn-glow {
+    box-shadow:
+      0 0 20px var(--glow-accent),
+      0 8px 32px rgba(245, 158, 11, 0.35);
   }
 
   .btn-outline {
-    @apply btn border border-border bg-transparent text-foreground hover:bg-surface;
+    @apply btn border border-white/15 bg-white/5 backdrop-blur-sm hover:border-primary/50 hover:bg-white/10;
   }
 
   .card {
-    @apply rounded-2xl border border-border bg-surface;
+    @apply rounded-2xl border border-border/80 bg-surface/80 backdrop-blur-sm;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/15 bg-surface/70 backdrop-blur-2xl;
+  }
+
+  .premium-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent shadow-xl shadow-black/20 backdrop-blur-xl;
   }
 
   .badge {
@@ -46,29 +80,100 @@ body {
   }
 
   .input {
-    @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition focus:border-primary;
+    @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20;
   }
 
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-20 sm:py-28;
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-blue-400 to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary via-sky-300 to-accent bg-clip-text text-transparent;
+  }
+
+  .gradient-text-gold {
+    @apply bg-gradient-to-r from-amber-300 via-accent to-amber-500 bg-clip-text text-transparent;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(at 40% 20%, rgba(37, 99, 235, 0.18) 0, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(245, 158, 11, 0.12) 0, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(59, 130, 246, 0.1) 0, transparent 50%);
+  }
+
+  .spotlight {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(37, 99, 235, 0.25),
+      transparent
+    );
   }
 }
 
-/* Glow background blobs */
 .glow-blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(120px);
-  opacity: 0.25;
+  opacity: 0.35;
   pointer-events: none;
   z-index: 0;
 }
 
-/* Article/prose styling for blog + setup guides */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+}
+
+.image-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 18, 0.95) 0%,
+    rgba(6, 9, 18, 0.4) 50%,
+    rgba(6, 9, 18, 0.2) 100%
+  );
+}
+
+.image-overlay-light {
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 18, 0.85) 0%,
+    rgba(6, 9, 18, 0.15) 45%,
+    transparent 100%
+  );
+}
+
+.countdown-box {
+  @apply relative flex min-w-[68px] flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-surface/80 px-3 py-3 shadow-lg backdrop-blur-sm sm:min-w-[80px] sm:px-4 sm:py-4;
+}
+
+.countdown-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.6), transparent);
+}
+
 .prose-content {
   color: #cbd5e1;
   line-height: 1.8;
@@ -116,9 +221,19 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #080b14;
+  background: #060912;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e2a3b;
   border-radius: 8px;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.4);
+  color: #fff;
+}
+
+/* Natural look for customer review photos */
+.photo-natural {
+  filter: saturate(0.92) contrast(1.02);
 }

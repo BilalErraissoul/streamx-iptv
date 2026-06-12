@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 function LoginInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const callbackUrl = params.get("callbackUrl") || "/dashboard";
+  const callbackUrl = params.get("callbackUrl") || "";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,25 +19,43 @@ function LoginInner() {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
     const res = await signIn("credentials", {
       email,
       password,
       redirect: false,
     });
-    setLoading(false);
+
     if (res?.error) {
       setError("Invalid email or password.");
-    } else {
-      router.push(callbackUrl);
-      router.refresh();
+      setLoading(false);
+      return;
     }
+
+    // Fetch session to determine role-based redirect
+    const sessionRes = await fetch("/api/auth/session");
+    const session = await sessionRes.json();
+    const isAdmin = session?.user?.role === "ADMIN";
+
+    let destination = "/dashboard";
+    if (isAdmin) {
+      destination = callbackUrl.startsWith("/admin") ? callbackUrl : "/admin";
+    } else if (callbackUrl && !callbackUrl.startsWith("/admin")) {
+      destination = callbackUrl;
+    }
+
+    router.push(destination);
+    router.refresh();
   };
 
   return (
     <div className="container-px flex min-h-[70vh] items-center justify-center py-16">
       <div className="card w-full max-w-md p-8">
         <h1 className="font-display text-2xl font-bold">Sign in</h1>
-        <p className="mt-1 text-sm text-muted">Access your subscriptions and credentials.</p>
+        <p className="mt-1 text-sm text-muted">
+          Customers: access subscriptions & credentials. Admins are redirected to
+          the admin panel.
+        </p>
 
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div>
@@ -79,7 +97,11 @@ function LoginInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="container-px py-16 text-center text-muted">Loading…</div>}>
+    <Suspense
+      fallback={
+        <div className="container-px py-16 text-center text-muted">Loading…</div>
+      }
+    >
       <LoginInner />
     </Suspense>
   );

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 
 interface CountdownTimerProps {
-  /** Target date to count down to */
   target: Date;
   label?: string;
 }
@@ -14,7 +13,7 @@ function diff(target: Date) {
   const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
   const minutes = Math.floor((total / (1000 * 60)) % 60);
   const seconds = Math.floor((total / 1000) % 60);
-  return { days, hours, minutes, seconds, total };
+  return { days, hours, minutes, seconds };
 }
 
 export function CountdownTimer({ target, label }: CountdownTimerProps) {
@@ -29,24 +28,27 @@ export function CountdownTimer({ target, label }: CountdownTimerProps) {
 
   const units = [
     { v: time.days, l: "Days" },
-    { v: time.hours, l: "Hrs" },
+    { v: time.hours, l: "Hours" },
     { v: time.minutes, l: "Min" },
     { v: time.seconds, l: "Sec" },
   ];
 
   return (
     <div className="text-center">
-      {label && <p className="mb-2 text-xs uppercase tracking-widest text-accent">{label}</p>}
-      <div className="flex items-center justify-center gap-2 sm:gap-3">
+      {label && (
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          {label}
+        </p>
+      )}
+      <div className="flex items-center justify-center gap-2 sm:gap-4">
         {units.map((u) => (
-          <div
-            key={u.l}
-            className="flex min-w-[60px] flex-col items-center rounded-xl border border-border bg-surface px-3 py-2"
-          >
-            <span className="font-mono text-2xl font-bold text-foreground sm:text-3xl">
+          <div key={u.l} className="countdown-box">
+            <span className="font-mono text-3xl font-bold text-foreground sm:text-4xl">
               {mounted ? String(u.v).padStart(2, "0") : "--"}
             </span>
-            <span className="text-[10px] uppercase tracking-wider text-muted">{u.l}</span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted">
+              {u.l}
+            </span>
           </div>
         ))}
       </div>

@@ -23,6 +23,7 @@ export default async function DashboardLayout({
         <aside>
           <h2 className="font-display text-lg font-bold">My Account</h2>
           <p className="mt-1 truncate text-xs text-muted">{user.email}</p>
+          <p className="mt-0.5 text-[11px] text-muted">Customer area</p>
           <nav className="mt-5 flex flex-col gap-1">
             {links.map((l) => (
               <Link

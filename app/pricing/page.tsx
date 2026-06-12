@@ -59,23 +59,36 @@ export default async function PricingPage() {
         ]}
       />
 
-      <section className="container-px pb-10 pt-12 text-center">
-        <Reveal>
-          <span className="badge mx-auto bg-success/15 text-success">
-            ✓ 7-Day Money-Back Guarantee
-          </span>
-          <h1 className="mt-5 font-display text-4xl font-bold sm:text-5xl">
-            Choose your IPTV plan
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-muted">
-            All plans include 10,000+ live channels, a huge VOD library and 4K
-            quality. The longer the plan, the more you save.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden pb-10 pt-8 text-center mesh-bg">
+        <div className="absolute inset-0 spotlight opacity-50" />
+        <div className="container-px relative">
+          <Reveal>
+            <span className="badge glass mx-auto text-success">
+              ✓ 7-Day Money-Back Guarantee
+            </span>
+            <h1 className="mt-5 font-display text-4xl font-bold sm:text-5xl lg:text-6xl">
+              Choose your{" "}
+              <span className="gradient-text-gold">perfect plan</span>
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-muted">
+              All plans include 10,000+ live channels, 60,000+ VOD titles and 4K
+              quality. Instant delivery. The longer the plan, the more you save.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {["⚡ Instant delivery", "🔒 Secure payment", "💬 24/7 support"].map(
+                (t) => (
+                  <span key={t} className="badge glass text-[11px]">
+                    {t}
+                  </span>
+                )
+              )}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="container-px">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="container-px pb-16">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-center">
           {products.map((p, i) => (
             <PricingCard key={p.slug} product={p as any} index={i} />
           ))}
@@ -89,10 +102,10 @@ export default async function PricingPage() {
             Full feature comparison
           </h2>
         </Reveal>
-        <div className="overflow-x-auto rounded-2xl border border-border">
+        <div className="overflow-x-auto rounded-2xl glass-strong">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="bg-surface">
+              <tr className="border-b border-border/50">
                 <th className="p-4 text-left font-semibold text-muted">Feature</th>
                 {planNames.map((n) => (
                   <th key={n} className="p-4 text-center font-display font-semibold text-foreground">
@@ -103,7 +116,7 @@ export default async function PricingPage() {
             </thead>
             <tbody>
               {comparison.map((row, i) => (
-                <tr key={row.feature} className={i % 2 ? "bg-surface/30" : ""}>
+                <tr key={row.feature} className={i % 2 ? "bg-surface/20" : ""}>
                   <td className="p-4 text-left text-muted">{row.feature}</td>
                   {row.values.map((v, j) => (
                     <td key={j} className="p-4 text-center text-foreground/90">
@@ -123,12 +136,14 @@ export default async function PricingPage() {
         </h2>
         <div className="space-y-3">
           {faqs.slice(0, 6).map((f, i) => (
-            <details key={i} className="card group p-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
+            <details key={i} className="glass-strong group rounded-2xl p-5 transition hover:border-primary/20">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold">
                 {f.q}
-                <span className="text-muted transition group-open:rotate-45">+</span>
+                <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">
+                  +
+                </span>
               </summary>
-              <p className="mt-3 text-sm text-muted">{f.a}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
         </div>

@@ -4,7 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev",
+    "dev:fresh": "node scripts/repair.js && next dev",
+    "repair": "node scripts/repair.js",
     "build": "prisma generate && next build",
+    "build:clean": "node scripts/repair.js && prisma generate && next build",
     "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "next lint",
